@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flight Bets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDF2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1511" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flight Bets">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#EDF2EE;overflow:hidden}
+  @media (prefers-color-scheme: dark){html,body{background:#0D1511}}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1E6A44;transition:opacity .3s}
+  @media (prefers-color-scheme: dark){#splash{color:#3FB077}}
+  #splash img{width:96px;height:96px;border-radius:22px}
+  #splash.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icons/icon-192.png" alt=""><span>Flight Bets</span></div>
+<!-- The real app is the Google Apps Script web app below. Nothing else lives here. -->
+<iframe id="app" title="Flight Bets"
+  src="https://script.google.com/macros/s/AKfycbzi9hlkY07zAmw0U0IDCteffOCv9sebe7-nvsrsmZEytmWlGzrvxRsw_1xyHLlGe6mkGg/exec"
+  allow="clipboard-write; fullscreen"></iframe>
+<script>
+  if (navigator.onLine === false) location.replace('offline.html');
+  document.getElementById('app').addEventListener('load', function(){
+    document.getElementById('splash').classList.add('gone');
+  });
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js'); });
+  }
+</script>
+</body>
+</html>
